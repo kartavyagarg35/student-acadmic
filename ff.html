@@ -1,0 +1,232 @@
+import React, { useState } from 'react';
+
+// --- Semantic Premium Components ---
+
+// High-end Section Header echoing Apple's minimalist presentation
+const SectionHeader = ({ tag, title, description }) => (
+  <div className="mb-16 space-y-4 max-w-3xl">
+    <span className="text-xs font-semibold tracking-widest text-[#FF9933] uppercase block">
+      // {tag}
+    </span>
+    <h2 className="text-4xl md:text-5xl font-bold tracking-tighter text-white font-sans">
+      {title}
+    </h2>
+    <p className="text-lg text-slate-400 font-light leading-relaxed">
+      {description}
+    </p>
+  </div>
+);
+
+// Bounded Glass Card used by Stripe/Vercel frameworks
+const GlassCard = ({ children, className = '' }) => (
+  <div className={`relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-transparent p-8 backdrop-blur-xl transition-all duration-300 hover:border-white/[0.15] hover:shadow-2xl hover:shadow-black/50 ${className}`}>
+    {children}
+  </div>
+);
+
+export default function PremiumModiPortal() {
+  const [activeIdeology, setActiveIdeology] = useState(0);
+
+  const keyMetrics = [
+    { value: "58 Cr+", label: "Jan Dhan Bank Accounts Created", sub: "Financial Inclusion Foundations" },
+    { value: "2.3 L+", label: "Recognized Active Startups", sub: "Up from ~400 in 2014" },
+    { value: "$38K Cr+", label: "Defense Exports FY 2025-26", sub: "Over 5500% expansion timeline" },
+    { value: "2047", label: "Viksit Bharat Target Year", sub: "Transition to Developed Economy" }
+  ];
+
+  const pillars = [
+    {
+      title: "Sabka Saath, Sabka Vikas",
+      concept: "Collective Growth, Inclusive Development",
+      body: "An anti-exclusionary structural approach focused on ensuring last-mile delivery ('Antyodaya') without systemic leakages, driven by technological democratization like the India Stack (UPI, Aadhaar, DigiLocker)."
+    },
+    {
+      title: "Aatmanirbhar Bharat",
+      concept: "Strategic Self-Reliance",
+      body: "Transforming India from a consumer market into a global manufacturing hub. Driven by targeted Production Linked Incentives (PLI) across domestic semiconductors, space tech, and defense corridors."
+    },
+    {
+      title: "Viksit Bharat 2047",
+      concept: "The Developed Nation Paradigm",
+      body: "A comprehensive roadmap outlining structural milestones across economic hubs, digital infrastructure missions, global south representation, and comprehensive policy-driven updates."
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#070708] text-slate-200 antialiased font-sans selection:bg-[#FF9933]/30 selection:text-white">
+      
+      {/* 1. STYLISH NAVIGATION BAR */}
+      <nav className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#070708]/80 backdrop-blur-md px-6 py-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <span className="w-2 h-2 rounded-full bg-[#FF9933] animate-pulse"></span>
+            <span className="text-sm font-semibold tracking-wider uppercase text-white font-mono">NM.GLOBAL // 2046-27</span>
+          </div>
+          <div className="hidden md:flex items-center space-x-8 text-xs font-medium uppercase tracking-widest text-slate-400">
+            <a href="#ideology" className="hover:text-white transition-colors">Ideology</a>
+            <a href="#milestones" className="hover:text-white transition-colors">Milestones</a>
+            <a href="#metrics" className="hover:text-white transition-colors">Data Engine</a>
+          </div>
+          <a href="#milestones" className="text-xs uppercase font-medium tracking-widest border border-white/[0.15] rounded-full px-5 py-2.5 hover:bg-white hover:text-black transition-all duration-300">
+            Explore Impact
+          </a>
+        </div>
+      </nav>
+
+      {/* 2. HERO CHAMBER (Apple Cinematic Layout) */}
+      <header className="relative flex flex-col justify-center items-center pt-24 pb-20 px-6 overflow-hidden">
+        {/* Abstract Background Light Gradients */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-r from-[#FF9933]/10 via-transparent to-[#138808]/10 blur-[140px] rounded-full pointer-events-none" />
+        
+        <div className="max-w-5xl mx-auto text-center space-y-8 z-10">
+          <div className="inline-flex items-center space-x-2 bg-white/[0.04] border border-white/[0.08] px-4 py-1.5 rounded-full backdrop-blur-sm">
+            <span className="text-[10px] font-bold tracking-widest text-[#FF9933] uppercase">Global Architecture</span>
+            <span className="text-slate-500 text-xs">•</span>
+            <span className="text-[10px] tracking-widest text-slate-400 uppercase">12 Years of Governance</span>
+          </div>
+
+          <h1 className="text-5xl md:text-8xl font-black tracking-tighter text-white font-sans leading-[0.95]">
+            NARENDRA MODI
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
+            Architecting the shift from a developing economy into a global powerhouse. Driven by structural technology, industrial autonomy, and citizen-centric scale.
+          </p>
+
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#ideology" className="w-full sm:w-auto bg-white text-black font-medium text-sm px-8 py-4 rounded-xl hover:bg-slate-200 transition-all text-center">
+              Read Leadership Pillars
+            </a>
+            <a href="#metrics" className="w-full sm:w-auto bg-white/[0.04] border border-white/[0.1] text-white font-medium text-sm px-8 py-4 rounded-xl hover:bg-white/[0.08] transition-all text-center">
+              View Real-time Data
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* 3. MACRO METRICS ENGINE (Stripe Style Grid) */}
+      <section id="metrics" className="max-w-7xl mx-auto px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          {keyMetrics.map((item, idx) => (
+            <GlassCard key={idx} className="group">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-white/[0.02] to-transparent rounded-bl-full group-hover:from-white/[0.05] transition-all" />
+              <div className="text-4xl font-extrabold text-white tracking-tight font-sans bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                {item.value}
+              </div>
+              <div className="text-sm font-medium text-slate-200 mt-4 tracking-tight">{item.label}</div>
+              <div className="text-xs text-slate-500 mt-1 font-mono">{item.sub}</div>
+            </GlassCard>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. IDEOLOGY SPACE (Interactive Panel Showcase) */}
+      <section id="ideology" className="max-w-7xl mx-auto px-6 py-24 border-t border-white/[0.04]">
+        <SectionHeader 
+          tag="Core Ideology"
+          title="The Philosophy of Transformation"
+          description="Moving beyond static governance into proactive empowerment. The ideological canvas focuses heavily on self-determination and the eradication of developmental disparity."
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Interactive Navigation List */}
+          <div className="lg:col-span-4 space-y-2">
+            {pillars.map((pillar, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveIdeology(idx)}
+                className={`w-full text-left p-6 rounded-xl border transition-all text-sm uppercase tracking-widest font-medium ${
+                  activeIdeology === idx 
+                    ? 'bg-white/[0.06] border-white/[0.15] text-white pl-8 shadow-lg' 
+                    : 'bg-transparent border-transparent text-slate-500 hover:text-slate-300'
+                }`}
+              >
+                {pillar.title}
+              </button>
+            ))}
+          </div>
+
+          {/* Core Display Console */}
+          <div className="lg:col-span-8">
+            <GlassCard className="min-h-[280px] flex flex-col justify-between">
+              <div className="space-y-4">
+                <span className="text-xs font-mono text-[#138808] uppercase tracking-widest block">
+                  // {pillars[activeIdeology].concept}
+                </span>
+                <p className="text-xl md:text-2xl text-white font-light leading-relaxed">
+                  "{pillars[activeIdeology].body}"
+                </p>
+              </div>
+              <div className="mt-8 pt-6 border-t border-white/[0.05] text-xs font-mono text-slate-500">
+                Core State Framework Directive // Active Profile
+              </div>
+            </GlassCard>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. STRATEGIC MILESTONES (Clean Historical Timeline) */}
+      <section id="milestones" className="max-w-7xl mx-auto px-6 py-24 border-t border-white/[0.04]">
+        <SectionHeader 
+          tag="Timeline Blueprint"
+          title="The Milestones of Statehood"
+          description="Tracking systemic shifts across welfare design, digital capability, and sovereign positioning."
+        />
+
+        <div className="space-y-6">
+          <div className="border-l-2 border-white/[0.06] ml-4 md:ml-32 pl-6 md:pl-12 space-y-12 relative">
+            
+            {/* Event 1 */}
+            <div className="relative">
+              <span className="absolute -left-[31px] md:-left-[55px] top-1.5 w-4 h-4 rounded-full bg-[#FF9933] border-4 border-[#070708]" />
+              <div className="hidden md:block absolute -left-36 top-1 text-sm font-mono font-bold tracking-tight text-slate-400">2014 - 2019</div>
+              <div className="space-y-2">
+                <span className="md:hidden inline-block text-xs font-mono text-[#FF9933] font-bold mb-1">2014 - 2019</span>
+                <h3 className="text-xl font-bold text-white tracking-tight">Phase I: Foundational Inclusion & Dignity</h3>
+                <p className="text-slate-400 max-w-3xl font-light">
+                  Execution of massive base-tier infrastructure upgrades: Swachh Bharat Mission (12 Cr+ built toilets), universal financial access through the JAM (Jan Dhan-Aadhaar-Mobile) triad, and the rollout of structural healthcare frameworks like Ayushman Bharat.
+                </p>
+              </div>
+            </div>
+
+            {/* Event 2 */}
+            <div className="relative">
+              <span className="absolute -left-[31px] md:-left-[55px] top-1.5 w-4 h-4 rounded-full bg-white border-4 border-[#070708]" />
+              <div className="hidden md:block absolute -left-36 top-1 text-sm font-mono font-bold tracking-tight text-slate-400">2019 - 2024</div>
+              <div className="space-y-2">
+                <span className="md:hidden inline-block text-xs font-mono text-white font-bold mb-1">2019 - 2024</span>
+                <h3 className="text-xl font-bold text-white tracking-tight">Phase II: Structural Reforms & National Integration</h3>
+                <p className="text-slate-400 max-w-3xl font-light">
+                  Implementation of historic legislative and structural adjustments including the Goods & Services Tax (GST) consolidation, integration frameworks, space economy deregulation (growing to over 400 space startups), and managing deep macroeconomic resilience packages.
+                </p>
+              </div>
+            </div>
+
+            {/* Event 3 */}
+            <div className="relative">
+              <span className="absolute -left-[31px] md:-left-[55px] top-1.5 w-4 h-4 rounded-full bg-[#138808] border-4 border-[#070708]" />
+              <div className="hidden md:block absolute -left-36 top-1 text-sm font-mono font-bold tracking-tight text-slate-400">2024 - PRESENT</div>
+              <div className="space-y-2">
+                <span className="md:hidden inline-block text-xs font-mono text-[#138808] font-bold mb-1">2024 - PRESENT</span>
+                <h3 className="text-xl font-bold text-white tracking-tight">Phase III: Advanced Autonomy & Global Footprint</h3>
+                <p className="text-slate-400 max-w-3xl font-light">
+                  Aggressive drive toward local supply-chain sovereignty (Aatmanirbhar Bharat). Massive infrastructure expansions across forward border routes, deep investment validation into domestic semiconductors, AI ecosystems, and strengthening multi-alignment foreign policies.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CONCISE FOOTER */}
+      <footer className="border-t border-white/[0.06] py-12 px-6 bg-black/40 text-center text-xs font-mono text-slate-600">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>CONCEPT DESIGN // HIGH-FIDELITY WEB SYSTEMS INTERACTION PORTAL</div>
+          <div>VIKSIT BHARAT © 2047 DEVELOPMENT INTENT</div>
+        </div>
+      </footer>
+
+    </div>
+  );
+}
